@@ -1,66 +1,22 @@
-menu = """
 
-[d] Depositar
-[s] Sacar
-[e] Extrato
-[q] Sair
+🚀 Django CRM - Sistema de Gestão de Clientes
+Este é um sistema robusto de Customer Relationship Management (CRM) desenvolvido do zero utilizando Python e o framework Django. O projeto foi construído com foco na simplicidade, eficiência e numa interface de utilizador moderna.
 
-=> """
+✨ Funcionalidades
+Gestão Completa de Clientes: Listagem dinâmica de clientes com informações de contacto e dados da empresa.
+Adição de Clientes: Formulários integrados e seguros para o registo de novos clientes diretamente pela interface de utilizador.
+Interface Moderna e Responsiva: Estilização desenvolvida com Bootstrap 5, garantindo um design limpo (cards, tabelas dinâmicas, botões estilizados) que se adapta a qualquer ecrã.
+Painel de Administração Django: Área restrita pronta a usar com filtros, barra de pesquisa e gestão total da base de dados.
+Base de Dados Integrada: Configuração pronta com SQLite3 para facilitar o desenvolvimento e testes.
+🛠️ Tecnologias Utilizadas
+Backend: Python 3, Django (Arquitetura MVT - Model, View, Template)
+Frontend: HTML5, Bootstrap 5 (via CDN)
+Base de Dados: SQLite
+Infraestrutura/Testes: Cloudflare Tunnel (para exposição segura do servidor local durante o desenvolvimento em cloud)
+📂 Estrutura do Projeto
+O projeto segue a arquitetura padrão do Django, dividido principalmente em:
 
-saldo = 0
-limite = 500
-extrato = ""
-numero_saques = 0
-LIMITE_SAQUES = 3
-
-while True:
-
-    opcao = input(menu)
-
-    if opcao == "d":
-        valor = float(input("Informe o valor do depósito: "))
-
-        if valor > 0:
-            saldo += valor
-            extrato += f"Depósito: R$ {valor:.2f}\n"
-
-        else:
-            print("Operação falhou! O valor informado é inválido.")
-
-    elif opcao == "s":
-        valor = float(input("Informe o valor do saque: "))
-
-        excedeu_saldo = valor > saldo
-
-        excedeu_limite = valor > limite
-
-        excedeu_saques = numero_saques >= LIMITE_SAQUES
-
-        if excedeu_saldo:
-            print("Operação falhou! Você não tem saldo suficiente.")
-
-        elif excedeu_limite:
-            print("Operação falhou! O valor do saque excede o limite.")
-
-        elif excedeu_saques:
-            print("Operação falhou! Número máximo de saques excedido.")
-
-        elif valor > 0:
-            saldo -= valor
-            extrato += f"Saque: R$ {valor:.2f}\n"
-            numero_saques += 1
-
-        else:
-            print("Operação falhou! O valor informado é inválido.")
-
-    elif opcao == "e":
-        print("\n================ EXTRATO ================")
-        print("Não foram realizadas movimentações." if not extrato else extrato)
-        print(f"\nSaldo: R$ {saldo:.2f}")
-        print("==========================================")
-
-    elif opcao == "q":
-        break
-
-    else:
-        print("Operação inválida, por favor selecione novamente a operação desejada.")
+crm/: O diretório principal de configuração do projeto (settings, urls).
+core/: A aplicação principal que contém toda a lógica de negócio (models.py, views.py, forms.py) e as rotas da interface.
+templates/: Ficheiros HTML modulares e estilizados com os componentes do Bootstrap.
+Projeto desenvolvido como parte do meu portfólio de Engenharia de Software / Desenvolvimento Web.
